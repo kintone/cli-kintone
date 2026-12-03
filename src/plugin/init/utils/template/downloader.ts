@@ -1,5 +1,3 @@
-import { Readable } from "stream";
-import { pipeline } from "stream/promises";
 import { x } from "tar";
 import { logger } from "../../../../utils/log";
 import { fetchGitHubAPI } from "../../../../utils/github";
@@ -28,16 +26,14 @@ export const downloadAndExtractFromUrl = async (opts: {
 
   logger.debug(`extracting template: ${opts.outputDir}`);
   const pathRegExp = new RegExp(`${opts.source.pathInTar}/.*`);
-  await pipeline(
+  await x({
     // eslint-disable-next-line n/no-unsupported-features/node-builtins
-    Readable.fromWeb(res.body as ReadableStream),
-    x({
-      cwd: opts.outputDir,
-      // pathInTar (e.g., "plugin-templates/javascript") のセグメント数 + 1 stripする(root pathの 分)
-      strip: opts.source.pathInTar.split("/").length + 1,
-      filter: (p) => pathRegExp.test(p),
-    }),
-  );
+    input: res.body as ReadableStream<Uint8Array>,
+    cwd: opts.outputDir,
+    // pathInTar (e.g., "plugin-templates/javascript") のセグメント数 + 1 stripする(root pathの 分)
+    strip: opts.source.pathInTar.split("/").length + 1,
+    filter: (p) => pathRegExp.test(p),
+  });
 
   logger.debug(`template extracted: ${opts.outputDir}`);
 };

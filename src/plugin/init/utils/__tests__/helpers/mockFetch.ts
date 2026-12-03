@@ -29,6 +29,13 @@ export const mockFetchWithTarball = async (
   });
 };
 
+export const mockFetchWithoutBody = () => {
+  (global.fetch as Mock).mockResolvedValue({
+    status: 200,
+    body: null,
+  });
+};
+
 export const mockFetchSuccess = () => {
   (global.fetch as Mock).mockResolvedValue({
     status: 200,

@@ -22,13 +22,15 @@ export const downloadAndExtractFromUrl = async (opts: {
 }) => {
   logger.debug(`downloading template tarball: ${opts.source.tarballUrl}`);
   const res = await fetchGitHubAPI(opts.source.tarballUrl);
+  if (res.body === null) {
+    throw new Error("The template tarball response has no body");
+  }
   logger.debug("tarball download started");
 
   logger.debug(`extracting template: ${opts.outputDir}`);
   const pathRegExp = new RegExp(`${opts.source.pathInTar}/.*`);
   await x({
-    // eslint-disable-next-line n/no-unsupported-features/node-builtins
-    input: res.body as ReadableStream<Uint8Array>,
+    input: res.body,
     cwd: opts.outputDir,
     // pathInTar (e.g., "plugin-templates/javascript") のセグメント数 + 1 stripする(root pathの 分)
     strip: opts.source.pathInTar.split("/").length + 1,

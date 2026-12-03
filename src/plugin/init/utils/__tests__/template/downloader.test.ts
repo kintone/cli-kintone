@@ -7,7 +7,11 @@ import {
   downloadAndExtractFromUrl,
   type TemplateSource,
 } from "../../template/downloader";
-import { mockFetchWithTarball, mockFetchError } from "../helpers/mockFetch";
+import {
+  mockFetchWithTarball,
+  mockFetchWithoutBody,
+  mockFetchError,
+} from "../helpers/mockFetch";
 
 describe("template/downloader", () => {
   describe("downloadAndExtractFromUrl", () => {
@@ -156,6 +160,28 @@ describe("template/downloader", () => {
         },
         {
           message: "Network error",
+        },
+      );
+    });
+
+    it("レスポンスに body が無い場合にエラーをスローする", async () => {
+      mockFetchWithoutBody();
+
+      const source: TemplateSource = {
+        tarballUrl:
+          "https://api.github.com/repos/kintone/cli-kintone/tarball/main",
+        pathInTar: "plugin-templates/javascript",
+      };
+
+      await assert.rejects(
+        async () => {
+          await downloadAndExtractFromUrl({
+            source,
+            outputDir: tempDir,
+          });
+        },
+        {
+          message: "The template tarball response has no body",
         },
       );
     });

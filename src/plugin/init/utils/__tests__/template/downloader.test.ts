@@ -1,13 +1,17 @@
 import { vi, type Mock } from "vitest";
 import assert from "assert";
-import { mkdtemp, access, rm } from "fs/promises";
+import { mkdtemp, access, readdir, rm } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
 import {
   downloadAndExtractFromUrl,
   type TemplateSource,
 } from "../../template/downloader";
-import { mockFetchWithTarball, mockFetchError } from "../helpers/mockFetch";
+import {
+  mockFetchWithTarball,
+  mockFetchWithoutBody,
+  mockFetchError,
+} from "../helpers/mockFetch";
 
 describe("template/downloader", () => {
   describe("downloadAndExtractFromUrl", () => {
@@ -111,6 +115,33 @@ describe("template/downloader", () => {
       assert(pluginImageExists, "plugin/image directory should exist");
     });
 
+    it("tarball に他のテンプレートがあっても、指定したテンプレートだけを展開する", async () => {
+      await mockFetchWithTarball("javascript", "typescript");
+
+      const source: TemplateSource = {
+        tarballUrl:
+          "https://api.github.com/repos/kintone/cli-kintone/tarball/main",
+        pathInTar: "plugin-templates/typescript",
+      };
+
+      await downloadAndExtractFromUrl({
+        source,
+        outputDir: tempDir,
+      });
+
+      const entries = await readdir(tempDir);
+      assert(entries.includes("src"), "src directory should exist");
+      assert(entries.includes("plugin"), "plugin directory should exist");
+      assert(
+        !entries.includes("js"),
+        "js directory of the JavaScript template should not exist",
+      );
+      assert(
+        !entries.includes("javascript") && !entries.includes("typescript"),
+        "template directories should be stripped",
+      );
+    });
+
     it("ダウンロード失敗時にエラーをスローする", async () => {
       mockFetchError();
 
@@ -129,6 +160,28 @@ describe("template/downloader", () => {
         },
         {
           message: "Network error",
+        },
+      );
+    });
+
+    it("レスポンスに body が無い場合にエラーをスローする", async () => {
+      mockFetchWithoutBody();
+
+      const source: TemplateSource = {
+        tarballUrl:
+          "https://api.github.com/repos/kintone/cli-kintone/tarball/main",
+        pathInTar: "plugin-templates/javascript",
+      };
+
+      await assert.rejects(
+        async () => {
+          await downloadAndExtractFromUrl({
+            source,
+            outputDir: tempDir,
+          });
+        },
+        {
+          message: "The template tarball response has no body",
         },
       );
     });

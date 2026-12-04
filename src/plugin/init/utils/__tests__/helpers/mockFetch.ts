@@ -1,6 +1,4 @@
-/* eslint-disable n/no-unsupported-features/node-builtins */
 import type { Mock } from "vitest";
-import { Readable } from "stream";
 import { join } from "path";
 import { c as createTar } from "tar";
 
@@ -9,13 +7,13 @@ import { c as createTar } from "tar";
  * Adds cli-kintone-main/ prefix to reproduce GitHub tarball format
  */
 export const mockFetchWithTarball = async (
-  templateName: "javascript" | "typescript",
+  ...templateNames: Array<"javascript" | "typescript">
 ) => {
   // plugin-templates directory at repository root
   const repoRoot = join(__dirname, "..", "..", "..", "..", "..", "..");
   const templatesDir = join(repoRoot, "plugin-templates");
 
-  // Generate tar stream
+  // Generate tar stream (a web ReadableStream)
   // GitHub tarball format is: cli-kintone-[hash]/plugin-templates/[templateName]/
   const tarStream = createTar(
     {
@@ -23,15 +21,18 @@ export const mockFetchWithTarball = async (
       cwd: templatesDir,
       prefix: `cli-kintone-main/plugin-templates`,
     },
-    [templateName],
+    templateNames,
   );
 
-  // Convert Pack stream to regular Readable, then to Web ReadableStream
-  const nodeReadable = Readable.from(tarStream);
-  const webStream = Readable.toWeb(nodeReadable);
-
   (global.fetch as Mock).mockResolvedValue({
-    body: webStream,
+    body: tarStream,
+  });
+};
+
+export const mockFetchWithoutBody = () => {
+  (global.fetch as Mock).mockResolvedValue({
+    status: 200,
+    body: null,
   });
 };
 

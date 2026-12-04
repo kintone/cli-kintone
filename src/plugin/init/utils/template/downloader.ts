@@ -1,5 +1,3 @@
-import { Readable } from "stream";
-import { pipeline } from "stream/promises";
 import { x } from "tar";
 import { logger } from "../../../../utils/log";
 import { fetchGitHubAPI } from "../../../../utils/github";
@@ -24,20 +22,20 @@ export const downloadAndExtractFromUrl = async (opts: {
 }) => {
   logger.debug(`downloading template tarball: ${opts.source.tarballUrl}`);
   const res = await fetchGitHubAPI(opts.source.tarballUrl);
+  if (res.body === null) {
+    throw new Error("The template tarball response has no body");
+  }
   logger.debug("tarball download started");
 
   logger.debug(`extracting template: ${opts.outputDir}`);
   const pathRegExp = new RegExp(`${opts.source.pathInTar}/.*`);
-  await pipeline(
-    // eslint-disable-next-line n/no-unsupported-features/node-builtins
-    Readable.fromWeb(res.body as ReadableStream),
-    x({
-      cwd: opts.outputDir,
-      // pathInTar (e.g., "plugin-templates/javascript") のセグメント数 + 1 stripする(root pathの 分)
-      strip: opts.source.pathInTar.split("/").length + 1,
-      filter: (p) => pathRegExp.test(p),
-    }),
-  );
+  await x({
+    input: res.body,
+    cwd: opts.outputDir,
+    // pathInTar (e.g., "plugin-templates/javascript") のセグメント数 + 1 stripする(root pathの 分)
+    strip: opts.source.pathInTar.split("/").length + 1,
+    filter: (p) => pathRegExp.test(p),
+  });
 
   logger.debug(`template extracted: ${opts.outputDir}`);
 };

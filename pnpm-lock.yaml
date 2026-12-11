@@ -113,8 +113,8 @@ importers:
         specifier: 3.15.0
         version: 3.15.0
       allure-vitest:
-        specifier: 3.14.0
-        version: 3.14.0(@vitest/runner@4.1.12)(vitest@4.1.12(@types/node@22.20.7)(vite@7.3.0(@types/node@22.20.7)(jiti@1.21.7)(sass@1.107.1)(terser@5.44.0)(yaml@2.8.1)))
+        specifier: 3.15.0
+        version: 3.15.0(@vitest/runner@4.1.12)(vitest@4.1.12(@types/node@22.20.7)(vite@7.3.0(@types/node@22.20.7)(jiti@1.21.7)(sass@1.107.1)(terser@5.44.0)(yaml@2.8.1)))
       cross-env:
         specifier: 10.1.0
         version: 10.1.0
@@ -3130,14 +3130,6 @@ packages:
   allure-js-commons@2.15.1:
     resolution: {integrity: sha512-5V/VINplbu0APnfSZOkYpKOzucO36Q2EtTD1kqjWjl7n6tj7Hh+IHCZsH3Vpk/LXRDfj9RuXugBBvwYKV5YMJw==}
 
-  allure-js-commons@3.14.0:
-    resolution: {integrity: sha512-Qr/F/tvc+PJv7Q5mniFF2DUJIOvVXmfaFqDZMgSpM2dfzPmSO/D//zGiO8w6kidJMB0VHuPdHPLx5ncLcxj3Gg==}
-    peerDependencies:
-      allure-playwright: 3.14.0
-    peerDependenciesMeta:
-      allure-playwright:
-        optional: true
-
   allure-js-commons@3.15.0:
     resolution: {integrity: sha512-UpRChK/WIqb/xJcXa8qOXx2k/AkNPDhqDCseNrvqpk6ZqmbMQIVoERA/kuCwhtssyR++74BY9zivcJZhAYxfrA==}
     peerDependencies:
@@ -3146,11 +3138,14 @@ packages:
       allure-playwright:
         optional: true
 
-  allure-vitest@3.14.0:
-    resolution: {integrity: sha512-Lb1ongcInedW0sDMOm4gGAx6vOqJaVX2no2QK6hEfRvn5X0pb1M0gBwo5h0Wfmzh8eOMggG9iElAE5Mk1FLStg==}
+  allure-vitest@3.15.0:
+    resolution: {integrity: sha512-p55iofKXFS6XZnK17rUSmGTqk1vSt6qxNY9tnd1R2nBlDe+MugZQKq5JeHoVENz5MMKsOo12Pw+e2kpMxDjMyg==}
     peerDependencies:
       '@vitest/runner': '>=1.3.0'
       vitest: '>=1.3.0'
+    peerDependenciesMeta:
+      '@vitest/runner':
+        optional: true
 
   ansi-align@3.0.1:
     resolution: {integrity: sha512-IOfwwBF5iczOjp/WeY4YxyjqAFMQoZufdQWDd19SEExbVLNXqvpzSJ/M7Za4/sCPmQ0+GRquoA7bGcINcxew6w==}
@@ -11897,19 +11892,16 @@ snapshots:
       properties: 1.2.1
       strip-ansi: 5.2.0
 
-  allure-js-commons@3.14.0:
-    dependencies:
-      md5: 2.3.0
-
   allure-js-commons@3.15.0:
     dependencies:
       md5: 2.3.0
 
-  allure-vitest@3.14.0(@vitest/runner@4.1.12)(vitest@4.1.12(@types/node@22.20.7)(vite@7.3.0(@types/node@22.20.7)(jiti@1.21.7)(sass@1.107.1)(terser@5.44.0)(yaml@2.8.1))):
+  allure-vitest@3.15.0(@vitest/runner@4.1.12)(vitest@4.1.12(@types/node@22.20.7)(vite@7.3.0(@types/node@22.20.7)(jiti@1.21.7)(sass@1.107.1)(terser@5.44.0)(yaml@2.8.1))):
     dependencies:
-      '@vitest/runner': 4.1.12
-      allure-js-commons: 3.14.0
+      allure-js-commons: 3.15.0
       vitest: 4.1.12(@types/node@22.20.7)(vite@7.3.0(@types/node@22.20.7)(jiti@1.21.7)(sass@1.107.1)(terser@5.44.0)(yaml@2.8.1))
+    optionalDependencies:
+      '@vitest/runner': 4.1.12
     transitivePeerDependencies:
       - allure-playwright
 

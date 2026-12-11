@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.22.7](https://github.com/kintone/cli-kintone/compare/v1.22.6...v1.22.7) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update cross-spawn and webpack-dev-middleware past their advisories [security] ([#1696](https://github.com/kintone/cli-kintone/issues/1696)) ([3731b0d](https://github.com/kintone/cli-kintone/commit/3731b0d710e8a07bd956e9d039df2abc5e5c29e0))
+* **deps:** update Node.js bundled in the executables to v26.15.0 ([#1709](https://github.com/kintone/cli-kintone/issues/1709)) ([4158b88](https://github.com/kintone/cli-kintone/commit/4158b8832fd68dedf893c907cf50a6ae55065467))
+
 ## [1.22.6](https://github.com/kintone/cli-kintone/compare/v1.22.5...v1.22.6) (2026-11-12)
 
 

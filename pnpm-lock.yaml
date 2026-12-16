@@ -52,8 +52,8 @@ importers:
         specifier: 0.7.3
         version: 0.7.3
       tar:
-        specifier: 8.0.2
-        version: 8.0.2
+        specifier: 8.0.5
+        version: 8.0.5
       yargs:
         specifier: 17.7.3
         version: 17.7.3
@@ -7362,8 +7362,8 @@ packages:
     resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
     engines: {node: '>=18'}
 
-  tar@8.0.2:
-    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+  tar@8.0.5:
+    resolution: {integrity: sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==}
     engines: {node: '>=22'}
 
   terser-webpack-plugin@5.3.14:
@@ -16915,7 +16915,7 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
-  tar@8.0.2: {}
+  tar@8.0.5: {}
 
   terser-webpack-plugin@5.3.14(webpack@5.101.3):
     dependencies:

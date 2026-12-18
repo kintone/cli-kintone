@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.22.8](https://github.com/kintone/cli-kintone/compare/v1.22.7...v1.22.8) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update Node.js bundled in the executables to v26.15.1 ([#1719](https://github.com/kintone/cli-kintone/issues/1719)) ([f48d9ca](https://github.com/kintone/cli-kintone/commit/f48d9cad901b6fccf03ea40e7824ae740371a42d))
+
 ## [1.22.7](https://github.com/kintone/cli-kintone/compare/v1.22.6...v1.22.7) (2026-12-16)
 
 

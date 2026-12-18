@@ -48,6 +48,19 @@ export default [
       "n/no-missing-import": "off",
     },
   },
+  {
+    // scripts/package.json only sets "type": "module", but eslint-plugin-n
+    // treats it as a separate package without dependencies. List the root
+    // devDependencies that the scripts import, so that other packages are
+    // still reported.
+    files: ["scripts/**/*.{js,cjs,mjs,ts,cts,mts}"],
+    rules: {
+      "n/no-extraneous-import": [
+        "error",
+        { allowModules: ["@octokit/rest", "@yao-pkg/pkg", "rimraf", "zx"] },
+      ],
+    },
+  },
   ...websiteConfig.map((configObject) => ({
     files: ["website/**/*.{js,cjs,mjs,ts,cts,mts,jsx,tsx}"],
     ...configObject,

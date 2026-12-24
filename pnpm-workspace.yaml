@@ -29,6 +29,11 @@ overrides:
   # fix is only reached through this override. Drop it once express pins 1.20.9
   # or later.
   body-parser@^1: ">=1.20.9 <2"
+  # axios declares `follow-redirects: ^1.16.0` and http-proxy (via
+  # webpack-dev-server) `^1.0.0`, so the lockfile can stay on a vulnerable
+  # version. 1.16.1 is still affected by CVE-2026-116689, hence 1.16.2. Drop it
+  # once every consumer requires 1.16.2 or later.
+  follow-redirects: ">=1.16.2 <2"
   brace-expansion@^1: ">=1.1.20 <2"
   brace-expansion@^2: ">=2.1.6 <3"
   brace-expansion@^5: ">=5.0.11 <6"
@@ -44,3 +49,8 @@ overrides:
   # @svgr/plugin-svgo@8.1.0 and postcss-svgo@6.0.3 depend on `svgo: ^3`.
   # Drop `<4` once they support v4, or if the v3 line stops receiving backports.
   svgo: ">=3.3.5 <4"
+  # Docusaurus and html-webpack-plugin declare `lodash: ^4.17.21`, so the
+  # lockfile can stay on a vulnerable version. 4.17.23 is still affected by
+  # CVE-2026-2950 and CVE-2026-4800, hence 4.18.1. Drop it once every consumer
+  # requires 4.18.1 or later.
+  lodash: ">=4.18.1 <5"
